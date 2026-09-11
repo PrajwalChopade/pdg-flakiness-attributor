@@ -7,6 +7,8 @@ import json
 
 from .git_analysis import RepositoryAnalysisError, extract_diff_hunks, load_repository
 from .parser import parse_file
+from .pdg import build_pdg_from_file
+from .pdg.builder import PDGConstructionError
 from .test_analyzer import FlakinessAnalysisError, compare_commits
 
 
@@ -29,6 +31,9 @@ def build_parser() -> argparse.ArgumentParser:
     parse_parser = subparsers.add_parser("parse", help="parse a Python source file")
     parse_parser.add_argument("--file", required=True, dest="file_path", help="Python source file")
     parse_parser.add_argument("--json", action="store_true", help="emit JSON output")
+    pdg_parser = subparsers.add_parser("pdg", help="build a Python program dependence graph")
+    pdg_parser.add_argument("--file", required=True, dest="file_path", help="Python source file")
+    pdg_parser.add_argument("--json", action="store_true", help="emit JSON output")
     return parser
 
 
@@ -48,6 +53,17 @@ def main() -> int:
                         f"{element.end_line}:{element.end_column} {element.source_text!r}"
                     )
             return 0
+        if args.command == "pdg":
+            graph = build_pdg_from_file(args.file_path)
+            if args.json:
+                print(json.dumps(graph.to_dict(), indent=2))
+            else:
+                print(f"File: {graph.file_path}")
+                print(f"Nodes: {len(graph.nodes)}")
+                print(f"Edges: {len(graph.edges)}")
+                for edge in graph.edges:
+                    print(f"{edge['source']} -{edge['type']}-> {edge['target']}")
+            return 0
         if args.command == "flakiness":
             result = compare_commits(
                 args.repo, args.commit_a, args.commit_b, args.test_target, args.runs, args.timeout
@@ -62,7 +78,7 @@ def main() -> int:
             return 0
         repo = load_repository(args.repo)
         hunks = extract_diff_hunks(repo, args.commit_a, args.commit_b)
-    except (OSError, RepositoryAnalysisError, FlakinessAnalysisError) as exc:
+    except (OSError, PDGConstructionError, RepositoryAnalysisError, FlakinessAnalysisError) as exc:
         print(f"Error: {exc}")
         return 2
 

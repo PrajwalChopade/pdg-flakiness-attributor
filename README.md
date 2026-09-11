@@ -40,3 +40,14 @@ python -m src.main parse --file ./examples/sample_repo/test_calculator.py --json
 ```
 
 Elements use 1-based line numbers and zero-based columns. Stage 3 does not construct PDG nodes or edges, perform nondeterminism analysis, or attribute culprit changes.
+
+## Stage 4: program dependence graph
+
+Build a deterministic NetworkX PDG from a Python file:
+
+```text
+python -m src.main pdg --file ./examples/sample_repo/calculator.py
+python -m src.main pdg --file ./examples/sample_repo/calculator.py --json
+```
+
+The graph contains parser elements and conservative `data`, `control`, and same-file `call` edges. It does not perform PDG differencing, nondeterminism scoring, or attribution.
