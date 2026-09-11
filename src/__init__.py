@@ -1,0 +1,1 @@
+"""Stage 1 Git repository and diff analysis."""
