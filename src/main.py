@@ -7,8 +7,11 @@ import json
 
 from .git_analysis import RepositoryAnalysisError, extract_diff_hunks, load_repository
 from .parser import parse_file
-from .pdg import build_pdg_from_file
+from .pdg import build_pdg_from_file, diff_commits
 from .pdg.builder import PDGConstructionError
+from .nondeterminism import analyze_commits
+from .attribution import attribute_commits
+from .report import generate_report, write_reports
 from .test_analyzer import FlakinessAnalysisError, compare_commits
 
 
@@ -34,6 +37,31 @@ def build_parser() -> argparse.ArgumentParser:
     pdg_parser = subparsers.add_parser("pdg", help="build a Python program dependence graph")
     pdg_parser.add_argument("--file", required=True, dest="file_path", help="Python source file")
     pdg_parser.add_argument("--json", action="store_true", help="emit JSON output")
+    pdg_diff_parser = subparsers.add_parser("pdg-diff", help="compare PDGs between two commits")
+    pdg_diff_parser.add_argument("--repo", required=True, help="local Git repository path")
+    pdg_diff_parser.add_argument("--commit-a", required=True, help="base commit")
+    pdg_diff_parser.add_argument("--commit-b", required=True, help="target commit")
+    pdg_diff_parser.add_argument("--json", action="store_true", help="emit JSON output")
+    nondeterminism_parser = subparsers.add_parser("nondeterminism", help="analyze nondeterminism in changed PDG constructs")
+    nondeterminism_parser.add_argument("--repo", required=True, help="local Git repository path")
+    nondeterminism_parser.add_argument("--commit-a", required=True, help="base commit")
+    nondeterminism_parser.add_argument("--commit-b", required=True, help="target commit")
+    nondeterminism_parser.add_argument("--json", action="store_true", help="emit JSON output")
+    attribute_parser = subparsers.add_parser("attribute", help="rank changed source regions associated with flakiness")
+    attribute_parser.add_argument("--repo", required=True, help="local Git repository path")
+    attribute_parser.add_argument("--commit-a", required=True, help="base commit")
+    attribute_parser.add_argument("--commit-b", required=True, help="target commit")
+    attribute_parser.add_argument("--top-k", type=int, default=10, help="maximum candidates to return")
+    attribute_parser.add_argument("--json", action="store_true", help="emit JSON output")
+    report_parser = subparsers.add_parser("report", help="generate JSON and/or HTML attribution reports")
+    report_parser.add_argument("--repo", required=True, help="local Git repository path")
+    report_parser.add_argument("--commit-a", required=True, help="base commit")
+    report_parser.add_argument("--commit-b", required=True, help="target commit")
+    report_parser.add_argument("--test", required=True, dest="test_target", help="pytest target")
+    report_parser.add_argument("--runs", required=True, type=int, help="runs per commit")
+    report_parser.add_argument("--timeout", type=float, default=30.0, help="seconds per test run")
+    report_parser.add_argument("--format", choices=("json", "html", "both"), default="both", dest="report_format")
+    report_parser.add_argument("--output", default="reports", help="output directory or report stem")
     return parser
 
 
@@ -63,6 +91,53 @@ def main() -> int:
                 print(f"Edges: {len(graph.edges)}")
                 for edge in graph.edges:
                     print(f"{edge['source']} -{edge['type']}-> {edge['target']}")
+            return 0
+        if args.command == "pdg-diff":
+            result = diff_commits(args.repo, args.commit_a, args.commit_b)
+            if args.json:
+                print(json.dumps(result.to_dict(), indent=2))
+            else:
+                print(f"Changes from {result.commit_a} to {result.commit_b}")
+                for name in ("added_nodes", "removed_nodes", "modified_nodes", "added_edges", "removed_edges", "modified_edges"):
+                    print(f"{name}: {len(getattr(result, name))}")
+            return 0
+        if args.command == "nondeterminism":
+            result = analyze_commits(args.repo, args.commit_a, args.commit_b)
+            if args.json:
+                print(json.dumps(result.to_dict(), indent=2))
+            else:
+                print(f"Nondeterminism analysis: {result.commit_b}")
+                print(f"Overall score: {result.overall_score:.3f}")
+                print(f"Assessment: {result.overall_assessment}")
+                for signal in result.signals:
+                    print(f"[{signal.category}] {signal.file_path}:{signal.start_line}-{signal.end_line}")
+                    print(f"  {signal.evidence}")
+            return 0
+        if args.command == "attribute":
+            result = attribute_commits(args.repo, args.commit_a, args.commit_b, args.top_k)
+            if args.json:
+                print(json.dumps(result.to_dict(), indent=2))
+            else:
+                print(f"Flakiness attribution: {result.commit_a} -> {result.commit_b}")
+                for candidate in result.candidates:
+                    print(f"\n{candidate.rank}. {candidate.file_path}:{candidate.start_line}")
+                    print(f"   {candidate.source_text}")
+                    print(f"   Score: {candidate.attribution_score:.3f} ({candidate.confidence})")
+                    for reason in candidate.reasons:
+                        print(f"   - {reason}")
+            return 0
+        if args.command == "report":
+            report = generate_report(
+                args.repo,
+                args.commit_a,
+                args.commit_b,
+                args.test_target,
+                args.runs,
+                args.timeout,
+            )
+            paths = write_reports(report, args.output, args.report_format)
+            for path in paths:
+                print(path)
             return 0
         if args.command == "flakiness":
             result = compare_commits(

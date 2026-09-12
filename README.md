@@ -51,3 +51,62 @@ python -m src.main pdg --file ./examples/sample_repo/calculator.py --json
 ```
 
 The graph contains parser elements and conservative `data`, `control`, and same-file `call` edges. It does not perform PDG differencing, nondeterminism scoring, or attribution.
+
+## Stage 5: PDG differencing
+
+Compare the Python-file PDGs at two commits:
+
+```text
+python -m src.main pdg-diff --repo ./examples/sample_repo --commit-a 6de595a --commit-b ebfe583
+python -m src.main pdg-diff --repo ./examples/sample_repo --commit-a 6de595a --commit-b ebfe583 --json
+```
+
+The result reports added, removed, and modified nodes and dependency edges while preserving endpoint source metadata. The differencer matches nodes by file, type, semantic metadata, normalized source text, and deterministic source position; it does not perform nondeterminism analysis or culprit attribution.
+
+## Stage 6: nondeterminism analysis
+
+Analyze changed Commit B constructs for explainable nondeterminism indicators:
+
+```text
+python -m src.main nondeterminism --repo ./examples/sample_repo --commit-a 6de595a --commit-b ebfe583
+python -m src.main nondeterminism --repo ./examples/sample_repo --commit-a 6de595a --commit-b ebfe583 --json
+```
+
+Signals are limited to changed PDG elements and are grouped by source construct. Stage 6 reports concurrency, synchronization, shared mutable state, timing, randomness, and ordering indicators; it does not rank culprit hunks.
+
+The overall score is the sum of the highest signal weight in each detected category divided by the sum of all category weights. Scores below `0.34` are `LOW`, scores from `0.34` through `0.66` are `MEDIUM`, and scores of `0.67` or higher are `HIGH`.
+
+## Stage 7: flakiness attribution
+
+Rank changed source regions using Git diff hunks, changed PDG evidence, and Stage 6 signals:
+
+```text
+python -m src.main attribute --repo ./examples/sample_repo --commit-a 6de595a --commit-b ebfe583 --top-k 10
+python -m src.main attribute --repo ./examples/sample_repo --commit-a 6de595a --commit-b ebfe583 --json
+```
+
+Attribution scores are explainable, normalized, and intended to identify suspicious changes rather than prove causality. Stage 7 does not use machine learning or external services.
+
+## Stage 8: attribution reports
+
+Generate a deterministic developer-facing JSON and standalone HTML report:
+
+```text
+python -m src.main report --repo ./examples/sample_repo --commit-a 6de595a --commit-b ebfe583 --test test_calculator.py::test_calculate --runs 20 --timeout 10 --format both
+```
+
+Reports are written to `reports/flakiness-attribution.json` and `reports/flakiness-attribution.html` by default. Use `--format json`, `--format html`, or `--output` to select the output. Stage 8 only renders existing Stage 2 and Stage 7 evidence; it does not alter attribution scoring.
+
+## Stage 9: robustness validation
+
+The Stage 9 suite validates the existing local pipeline against controlled temporary Git repositories covering concurrency, synchronization, timing, randomness, shared mutable state, ordering, combined signals, stable-to-flaky execution, negative stable behavior, multiple files, and added files:
+
+```text
+python -m pytest -q tests/test_stage9_robustness.py
+```
+
+These are robustness examples rather than universal flaky-test coverage or confirmed root-cause results. No new nondeterminism categories or external services are introduced.
+
+Stage 8 reports distinguish static suspicion from causal attribution. `STABLE_TO_FLAKY` is reported as `SUPPORTED`; other observed transitions remain `NOT_ESTABLISHED` even when a static candidate has a high score.
+
+PDG evidence is retained in detail for explanation but contributes once per source construct. Distinct nondeterminism categories use bounded diminishing returns for signal strength, preventing repeated low-level records from saturating the score.
