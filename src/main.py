@@ -12,6 +12,7 @@ from .pdg.builder import PDGConstructionError
 from .nondeterminism import analyze_commits
 from .attribution import attribute_commits
 from .report import generate_report, write_reports
+from .validation import validate_real_repository
 from .test_analyzer import FlakinessAnalysisError, compare_commits
 
 
@@ -62,6 +63,15 @@ def build_parser() -> argparse.ArgumentParser:
     report_parser.add_argument("--timeout", type=float, default=30.0, help="seconds per test run")
     report_parser.add_argument("--format", choices=("json", "html", "both"), default="both", dest="report_format")
     report_parser.add_argument("--output", default="reports", help="output directory or report stem")
+    validation_parser = subparsers.add_parser("validate-real", help="validate an existing local repository")
+    validation_parser.add_argument("--repo", required=True, help="already-cloned local Git repository")
+    validation_parser.add_argument("--commit-a", required=True, help="base commit")
+    validation_parser.add_argument("--commit-b", required=True, help="target commit")
+    validation_parser.add_argument("--test", required=True, dest="test_target", help="pytest target")
+    validation_parser.add_argument("--runs", required=True, type=int, help="runs per commit")
+    validation_parser.add_argument("--timeout", type=float, default=30.0, help="seconds per test run")
+    validation_parser.add_argument("--output", default="validation/results/manual", help="validation output directory")
+    validation_parser.add_argument("--json", action="store_true", help="emit JSON result")
     return parser
 
 
@@ -138,6 +148,25 @@ def main() -> int:
             paths = write_reports(report, args.output, args.report_format)
             for path in paths:
                 print(path)
+            return 0
+        if args.command == "validate-real":
+            result = validate_real_repository(
+                args.repo,
+                args.commit_a,
+                args.commit_b,
+                args.test_target,
+                args.runs,
+                args.timeout,
+                args.output,
+            )
+            if args.json:
+                print(json.dumps(result.to_dict(), indent=2))
+            else:
+                print(f"Repository: {result.repository}")
+                print(f"Test: {result.test}")
+                print(f"Transition: {result.transition}")
+                print(f"Causal attribution: {result.causal_attribution_status}")
+                print(f"Report: {result.report_path}")
             return 0
         if args.command == "flakiness":
             result = compare_commits(

@@ -1,0 +1,4097 @@
+{
+  "report_version": "1.0",
+  "test": {
+    "name": "test_calculator.py::test_calculate",
+    "commit_a": "6de595a1a54412a691b47d6c8c558f5bd71a6e6b",
+    "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9"
+  },
+  "transition": {
+    "from": "STABLE",
+    "to": "FLAKY",
+    "status": "STABLE_TO_FLAKY"
+  },
+  "causal_attribution": {
+    "status": "SUPPORTED",
+    "reason": "Observed execution supports a stable-to-flaky transition between the compared commits."
+  },
+  "static_suspicion_label": "Most Likely Source Change",
+  "most_likely_cause": {
+    "rank": 1,
+    "file_path": "test_calculator.py",
+    "start_line": 12,
+    "end_line": 12,
+    "source_text": "            time.sleep(0)",
+    "attribution_score": 0.929825,
+    "confidence": "HIGH",
+    "reasons": [
+      "Source line was introduced or changed in Commit B.",
+      "Changed PDG node or edge evidence overlaps this source region.",
+      "Overlaps timing_dependency nondeterminism signal.",
+      "Overlaps ordering_dependency nondeterminism signal.",
+      "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+    ],
+    "nondeterminism_signals": [
+      {
+        "category": "timing_dependency",
+        "score": 0.9,
+        "file_path": "test_calculator.py",
+        "start_line": 12,
+        "end_line": 12,
+        "start_column": 12,
+        "end_column": 25,
+        "source_text": "time.sleep(0)",
+        "node_type": "call",
+        "evidence": "Outcome or scheduling depends on a clock or sleep operation.",
+        "introduced": true
+      },
+      {
+        "category": "ordering_dependency",
+        "score": 0.95,
+        "file_path": "test_calculator.py",
+        "start_line": 12,
+        "end_line": 12,
+        "start_column": 12,
+        "end_column": 25,
+        "source_text": "time.sleep(0)",
+        "node_type": "call",
+        "evidence": "Concurrent execution combined with timing evidence suggests scheduling sensitivity.",
+        "introduced": true
+      }
+    ],
+    "grouped_pdg_evidence": [
+      {
+        "kind": "source_construct",
+        "file_path": "test_calculator.py",
+        "start_line": 12,
+        "end_line": 12,
+        "record_count": 14,
+        "evidence_types": [
+          "added_node",
+          "control",
+          "data"
+        ],
+        "node_types": [
+          "call",
+          "identifier",
+          "if_statement"
+        ]
+      }
+    ],
+    "pdg_evidence": [
+      {
+        "change_type": "added_node",
+        "node": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+          "node_type": "call",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 12,
+          "end_column": 25,
+          "source_text": "time.sleep(0)",
+          "metadata": {
+            "called_expression": "time.sleep"
+          }
+        },
+        "kind": "node"
+      },
+      {
+        "change_type": "added_node",
+        "node": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:14",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 12,
+          "end_column": 16,
+          "source_text": "time",
+          "metadata": {
+            "name": "time"
+          }
+        },
+        "kind": "node"
+      },
+      {
+        "change_type": "added_node",
+        "node": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:15",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 17,
+          "end_column": 22,
+          "source_text": "sleep",
+          "metadata": {
+            "name": "sleep"
+          }
+        },
+        "kind": "node"
+      },
+      {
+        "change_type": "added_node",
+        "node": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+          "node_type": "if_statement",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 13,
+          "start_column": 8,
+          "end_column": 34,
+          "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+          "metadata": {}
+        },
+        "kind": "node"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "data",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:13",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 11,
+          "start_column": 15,
+          "end_column": 21,
+          "source_text": "winner",
+          "metadata": {
+            "name": "winner"
+          }
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+          "node_type": "if_statement",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 13,
+          "start_column": 8,
+          "end_column": 34,
+          "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+          "metadata": {}
+        },
+        "kind": "edge"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "data",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:14",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 12,
+          "end_column": 16,
+          "source_text": "time",
+          "metadata": {
+            "name": "time"
+          }
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+          "node_type": "call",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 12,
+          "end_column": 25,
+          "source_text": "time.sleep(0)",
+          "metadata": {
+            "called_expression": "time.sleep"
+          }
+        },
+        "kind": "edge"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "data",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:15",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 17,
+          "end_column": 22,
+          "source_text": "sleep",
+          "metadata": {
+            "name": "sleep"
+          }
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+          "node_type": "call",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 12,
+          "end_column": 25,
+          "source_text": "time.sleep(0)",
+          "metadata": {
+            "called_expression": "time.sleep"
+          }
+        },
+        "kind": "edge"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "control",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+          "node_type": "if_statement",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 13,
+          "start_column": 8,
+          "end_column": 34,
+          "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+          "metadata": {}
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+          "node_type": "call",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 12,
+          "end_column": 25,
+          "source_text": "time.sleep(0)",
+          "metadata": {
+            "called_expression": "time.sleep"
+          }
+        },
+        "kind": "edge"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "control",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+          "node_type": "if_statement",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 13,
+          "start_column": 8,
+          "end_column": 34,
+          "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+          "metadata": {}
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+          "node_type": "call",
+          "file_path": "test_calculator.py",
+          "start_line": 13,
+          "end_line": 13,
+          "start_column": 12,
+          "end_column": 34,
+          "source_text": "winner.append(\"first\")",
+          "metadata": {
+            "called_expression": "winner.append"
+          }
+        },
+        "kind": "edge"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "control",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+          "node_type": "if_statement",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 13,
+          "start_column": 8,
+          "end_column": 34,
+          "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+          "metadata": {}
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:13",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 11,
+          "start_column": 15,
+          "end_column": 21,
+          "source_text": "winner",
+          "metadata": {
+            "name": "winner"
+          }
+        },
+        "kind": "edge"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "control",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+          "node_type": "if_statement",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 13,
+          "start_column": 8,
+          "end_column": 34,
+          "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+          "metadata": {}
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:14",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 12,
+          "end_column": 16,
+          "source_text": "time",
+          "metadata": {
+            "name": "time"
+          }
+        },
+        "kind": "edge"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "control",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+          "node_type": "if_statement",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 13,
+          "start_column": 8,
+          "end_column": 34,
+          "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+          "metadata": {}
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:15",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 17,
+          "end_column": 22,
+          "source_text": "sleep",
+          "metadata": {
+            "name": "sleep"
+          }
+        },
+        "kind": "edge"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "control",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+          "node_type": "if_statement",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 13,
+          "start_column": 8,
+          "end_column": 34,
+          "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+          "metadata": {}
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:16",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 13,
+          "end_line": 13,
+          "start_column": 12,
+          "end_column": 18,
+          "source_text": "winner",
+          "metadata": {
+            "name": "winner"
+          }
+        },
+        "kind": "edge"
+      },
+      {
+        "change_type": "added_edge",
+        "edge_type": "control",
+        "source": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+          "node_type": "if_statement",
+          "file_path": "test_calculator.py",
+          "start_line": 11,
+          "end_line": 13,
+          "start_column": 8,
+          "end_column": 34,
+          "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+          "metadata": {}
+        },
+        "target": {
+          "node_id": "test_calculator.py:test_calculate.first_worker:identifier:17",
+          "node_type": "identifier",
+          "file_path": "test_calculator.py",
+          "start_line": 13,
+          "end_line": 13,
+          "start_column": 19,
+          "end_column": 25,
+          "source_text": "append",
+          "metadata": {
+            "name": "append"
+          }
+        },
+        "kind": "edge"
+      }
+    ],
+    "diff_hunk": {
+      "file_path": "test_calculator.py",
+      "old_start_line": 1,
+      "old_line_count": 4,
+      "new_start_line": 1,
+      "new_line_count": 29,
+      "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+      "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+      "old_line_numbers": [],
+      "new_line_numbers": [
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    }
+  },
+  "nondeterminism": [
+    {
+      "category": "timing_dependency",
+      "score": 0.9
+    },
+    {
+      "category": "ordering_dependency",
+      "score": 0.95
+    }
+  ],
+  "explanation": "The most suspicious change is supported by Stage 7 attribution evidence and is associated with the observed stable-to-flaky transition.",
+  "related_suspicious_changes": [
+    {
+      "rank": 2,
+      "file_path": "test_calculator.py",
+      "start_line": 13,
+      "end_line": 13,
+      "source_text": "            winner.append(\"first\")",
+      "attribution_score": 0.929825,
+      "confidence": "HIGH",
+      "reasons": [
+        "Source line was introduced or changed in Commit B.",
+        "Changed PDG node or edge evidence overlaps this source region.",
+        "Overlaps shared_mutable_state nondeterminism signal.",
+        "Overlaps ordering_dependency nondeterminism signal.",
+        "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+      ],
+      "nondeterminism_signals": [
+        {
+          "category": "shared_mutable_state",
+          "score": 0.9,
+          "file_path": "test_calculator.py",
+          "start_line": 13,
+          "end_line": 13,
+          "start_column": 12,
+          "end_column": 34,
+          "source_text": "winner.append(\"first\")",
+          "node_type": "call",
+          "evidence": "Call mutates a potentially shared container.",
+          "introduced": true
+        },
+        {
+          "category": "ordering_dependency",
+          "score": 0.95,
+          "file_path": "test_calculator.py",
+          "start_line": 13,
+          "end_line": 13,
+          "start_column": 12,
+          "end_column": 34,
+          "source_text": "winner.append(\"first\")",
+          "node_type": "call",
+          "evidence": "Concurrent execution and shared mutation indicate order-sensitive state.",
+          "introduced": true
+        }
+      ],
+      "grouped_pdg_evidence": [
+        {
+          "kind": "source_construct",
+          "file_path": "test_calculator.py",
+          "start_line": 13,
+          "end_line": 13,
+          "record_count": 14,
+          "evidence_types": [
+            "added_node",
+            "control",
+            "data"
+          ],
+          "node_types": [
+            "call",
+            "identifier",
+            "if_statement"
+          ]
+        }
+      ],
+      "pdg_evidence": [
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 34,
+            "source_text": "winner.append(\"first\")",
+            "metadata": {
+              "called_expression": "winner.append"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:16",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 18,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:17",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 19,
+            "end_column": 25,
+            "source_text": "append",
+            "metadata": {
+              "name": "append"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:13",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 11,
+            "start_column": 15,
+            "end_column": 21,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:16",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 18,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 34,
+            "source_text": "winner.append(\"first\")",
+            "metadata": {
+              "called_expression": "winner.append"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:17",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 19,
+            "end_column": 25,
+            "source_text": "append",
+            "metadata": {
+              "name": "append"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 34,
+            "source_text": "winner.append(\"first\")",
+            "metadata": {
+              "called_expression": "winner.append"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 25,
+            "source_text": "time.sleep(0)",
+            "metadata": {
+              "called_expression": "time.sleep"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 34,
+            "source_text": "winner.append(\"first\")",
+            "metadata": {
+              "called_expression": "winner.append"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:13",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 11,
+            "start_column": 15,
+            "end_column": 21,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:14",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 16,
+            "source_text": "time",
+            "metadata": {
+              "name": "time"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:15",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 17,
+            "end_column": 22,
+            "source_text": "sleep",
+            "metadata": {
+              "name": "sleep"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:16",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 18,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:17",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 19,
+            "end_column": 25,
+            "source_text": "append",
+            "metadata": {
+              "name": "append"
+            }
+          },
+          "kind": "edge"
+        }
+      ],
+      "diff_hunk": {
+        "file_path": "test_calculator.py",
+        "old_start_line": 1,
+        "old_line_count": 4,
+        "new_start_line": 1,
+        "new_line_count": 29,
+        "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+        "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+        "old_line_numbers": [],
+        "new_line_numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "file_path": "test_calculator.py",
+      "start_line": 21,
+      "end_line": 21,
+      "source_text": "    first = threading.Thread(target=first_worker)",
+      "attribution_score": 0.897436,
+      "confidence": "HIGH",
+      "reasons": [
+        "Source line was introduced or changed in Commit B.",
+        "Changed PDG node or edge evidence overlaps this source region.",
+        "Overlaps concurrency nondeterminism signal.",
+        "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+      ],
+      "nondeterminism_signals": [
+        {
+          "category": "concurrency",
+          "score": 0.95,
+          "file_path": "test_calculator.py",
+          "start_line": 21,
+          "end_line": 21,
+          "start_column": 12,
+          "end_column": 49,
+          "source_text": "threading.Thread(target=first_worker)",
+          "node_type": "call",
+          "evidence": "Source construct creates or coordinates concurrent execution.",
+          "introduced": true
+        }
+      ],
+      "grouped_pdg_evidence": [
+        {
+          "kind": "source_construct",
+          "file_path": "test_calculator.py",
+          "start_line": 21,
+          "end_line": 21,
+          "record_count": 14,
+          "evidence_types": [
+            "added_node",
+            "data"
+          ],
+          "node_types": [
+            "assignment",
+            "call",
+            "identifier"
+          ]
+        }
+      ],
+      "pdg_evidence": [
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:26",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:27",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 21,
+            "source_text": "threading",
+            "metadata": {
+              "name": "threading"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:28",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 22,
+            "end_column": 28,
+            "source_text": "Thread",
+            "metadata": {
+              "name": "Thread"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:29",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 29,
+            "end_column": 35,
+            "source_text": "target",
+            "metadata": {
+              "name": "target"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:30",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 36,
+            "end_column": 48,
+            "source_text": "first_worker",
+            "metadata": {
+              "name": "first_worker"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:36",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:40",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 25,
+            "end_line": 25,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:27",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 21,
+            "source_text": "threading",
+            "metadata": {
+              "name": "threading"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:28",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 22,
+            "end_column": 28,
+            "source_text": "Thread",
+            "metadata": {
+              "name": "Thread"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:29",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 29,
+            "end_column": 35,
+            "source_text": "target",
+            "metadata": {
+              "name": "target"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:30",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 36,
+            "end_column": 48,
+            "source_text": "first_worker",
+            "metadata": {
+              "name": "first_worker"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        }
+      ],
+      "diff_hunk": {
+        "file_path": "test_calculator.py",
+        "old_start_line": 1,
+        "old_line_count": 4,
+        "new_start_line": 1,
+        "new_line_count": 29,
+        "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+        "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+        "old_line_numbers": [],
+        "new_line_numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "file_path": "test_calculator.py",
+      "start_line": 22,
+      "end_line": 22,
+      "source_text": "    second = threading.Thread(target=second_worker)",
+      "attribution_score": 0.897436,
+      "confidence": "HIGH",
+      "reasons": [
+        "Source line was introduced or changed in Commit B.",
+        "Changed PDG node or edge evidence overlaps this source region.",
+        "Overlaps concurrency nondeterminism signal.",
+        "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+      ],
+      "nondeterminism_signals": [
+        {
+          "category": "concurrency",
+          "score": 0.95,
+          "file_path": "test_calculator.py",
+          "start_line": 22,
+          "end_line": 22,
+          "start_column": 13,
+          "end_column": 51,
+          "source_text": "threading.Thread(target=second_worker)",
+          "node_type": "call",
+          "evidence": "Source construct creates or coordinates concurrent execution.",
+          "introduced": true
+        }
+      ],
+      "grouped_pdg_evidence": [
+        {
+          "kind": "source_construct",
+          "file_path": "test_calculator.py",
+          "start_line": 22,
+          "end_line": 22,
+          "record_count": 14,
+          "evidence_types": [
+            "added_node",
+            "data"
+          ],
+          "node_types": [
+            "assignment",
+            "call",
+            "identifier"
+          ]
+        }
+      ],
+      "pdg_evidence": [
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:assignment:4",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 51,
+            "source_text": "second = threading.Thread(target=second_worker)",
+            "metadata": {
+              "assigned_name": "second"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:31",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 10,
+            "source_text": "second",
+            "metadata": {
+              "name": "second"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:32",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 22,
+            "source_text": "threading",
+            "metadata": {
+              "name": "threading"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:33",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 23,
+            "end_column": 29,
+            "source_text": "Thread",
+            "metadata": {
+              "name": "Thread"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:34",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 30,
+            "end_column": 36,
+            "source_text": "target",
+            "metadata": {
+              "name": "target"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:35",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 37,
+            "end_column": 50,
+            "source_text": "second_worker",
+            "metadata": {
+              "name": "second_worker"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:4",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 51,
+            "source_text": "second = threading.Thread(target=second_worker)",
+            "metadata": {
+              "assigned_name": "second"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:38",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 24,
+            "end_line": 24,
+            "start_column": 4,
+            "end_column": 10,
+            "source_text": "second",
+            "metadata": {
+              "name": "second"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:4",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 51,
+            "source_text": "second = threading.Thread(target=second_worker)",
+            "metadata": {
+              "assigned_name": "second"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:42",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 26,
+            "end_line": 26,
+            "start_column": 4,
+            "end_column": 10,
+            "source_text": "second",
+            "metadata": {
+              "name": "second"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:assignment:4",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 51,
+            "source_text": "second = threading.Thread(target=second_worker)",
+            "metadata": {
+              "assigned_name": "second"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:32",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 22,
+            "source_text": "threading",
+            "metadata": {
+              "name": "threading"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:33",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 23,
+            "end_column": 29,
+            "source_text": "Thread",
+            "metadata": {
+              "name": "Thread"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:34",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 30,
+            "end_column": 36,
+            "source_text": "target",
+            "metadata": {
+              "name": "target"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:35",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 37,
+            "end_column": 50,
+            "source_text": "second_worker",
+            "metadata": {
+              "name": "second_worker"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        }
+      ],
+      "diff_hunk": {
+        "file_path": "test_calculator.py",
+        "old_start_line": 1,
+        "old_line_count": 4,
+        "new_start_line": 1,
+        "new_line_count": 29,
+        "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+        "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+        "old_line_numbers": [],
+        "new_line_numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "rank": 5,
+      "file_path": "test_calculator.py",
+      "start_line": 23,
+      "end_line": 23,
+      "source_text": "    first.start()",
+      "attribution_score": 0.897436,
+      "confidence": "HIGH",
+      "reasons": [
+        "Source line was introduced or changed in Commit B.",
+        "Changed PDG node or edge evidence overlaps this source region.",
+        "Overlaps concurrency nondeterminism signal.",
+        "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+      ],
+      "nondeterminism_signals": [
+        {
+          "category": "concurrency",
+          "score": 0.95,
+          "file_path": "test_calculator.py",
+          "start_line": 23,
+          "end_line": 23,
+          "start_column": 4,
+          "end_column": 17,
+          "source_text": "first.start()",
+          "node_type": "call",
+          "evidence": "Source construct creates or coordinates concurrent execution.",
+          "introduced": true
+        }
+      ],
+      "grouped_pdg_evidence": [
+        {
+          "kind": "source_construct",
+          "file_path": "test_calculator.py",
+          "start_line": 23,
+          "end_line": 23,
+          "record_count": 7,
+          "evidence_types": [
+            "added_node",
+            "data"
+          ],
+          "node_types": [
+            "assignment",
+            "call",
+            "identifier"
+          ]
+        }
+      ],
+      "pdg_evidence": [
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:call:10",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 17,
+            "source_text": "first.start()",
+            "metadata": {
+              "called_expression": "first.start"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:36",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:37",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 10,
+            "end_column": 15,
+            "source_text": "start",
+            "metadata": {
+              "name": "start"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:2",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 7,
+            "end_line": 7,
+            "start_column": 4,
+            "end_column": 32,
+            "source_text": "start = threading.Barrier(2)",
+            "metadata": {
+              "assigned_name": "start"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:37",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 10,
+            "end_column": 15,
+            "source_text": "start",
+            "metadata": {
+              "name": "start"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:36",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:36",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:10",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 17,
+            "source_text": "first.start()",
+            "metadata": {
+              "called_expression": "first.start"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:37",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 10,
+            "end_column": 15,
+            "source_text": "start",
+            "metadata": {
+              "name": "start"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:10",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 17,
+            "source_text": "first.start()",
+            "metadata": {
+              "called_expression": "first.start"
+            }
+          },
+          "kind": "edge"
+        }
+      ],
+      "diff_hunk": {
+        "file_path": "test_calculator.py",
+        "old_start_line": 1,
+        "old_line_count": 4,
+        "new_start_line": 1,
+        "new_line_count": 29,
+        "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+        "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+        "old_line_numbers": [],
+        "new_line_numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    }
+  ],
+  "attribution_candidates": [
+    {
+      "rank": 1,
+      "file_path": "test_calculator.py",
+      "start_line": 12,
+      "end_line": 12,
+      "source_text": "            time.sleep(0)",
+      "attribution_score": 0.929825,
+      "confidence": "HIGH",
+      "reasons": [
+        "Source line was introduced or changed in Commit B.",
+        "Changed PDG node or edge evidence overlaps this source region.",
+        "Overlaps timing_dependency nondeterminism signal.",
+        "Overlaps ordering_dependency nondeterminism signal.",
+        "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+      ],
+      "nondeterminism_signals": [
+        {
+          "category": "timing_dependency",
+          "score": 0.9,
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 12,
+          "end_column": 25,
+          "source_text": "time.sleep(0)",
+          "node_type": "call",
+          "evidence": "Outcome or scheduling depends on a clock or sleep operation.",
+          "introduced": true
+        },
+        {
+          "category": "ordering_dependency",
+          "score": 0.95,
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "start_column": 12,
+          "end_column": 25,
+          "source_text": "time.sleep(0)",
+          "node_type": "call",
+          "evidence": "Concurrent execution combined with timing evidence suggests scheduling sensitivity.",
+          "introduced": true
+        }
+      ],
+      "grouped_pdg_evidence": [
+        {
+          "kind": "source_construct",
+          "file_path": "test_calculator.py",
+          "start_line": 12,
+          "end_line": 12,
+          "record_count": 14,
+          "evidence_types": [
+            "added_node",
+            "control",
+            "data"
+          ],
+          "node_types": [
+            "call",
+            "identifier",
+            "if_statement"
+          ]
+        }
+      ],
+      "pdg_evidence": [
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 25,
+            "source_text": "time.sleep(0)",
+            "metadata": {
+              "called_expression": "time.sleep"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:14",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 16,
+            "source_text": "time",
+            "metadata": {
+              "name": "time"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:15",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 17,
+            "end_column": 22,
+            "source_text": "sleep",
+            "metadata": {
+              "name": "sleep"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:13",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 11,
+            "start_column": 15,
+            "end_column": 21,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:14",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 16,
+            "source_text": "time",
+            "metadata": {
+              "name": "time"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 25,
+            "source_text": "time.sleep(0)",
+            "metadata": {
+              "called_expression": "time.sleep"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:15",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 17,
+            "end_column": 22,
+            "source_text": "sleep",
+            "metadata": {
+              "name": "sleep"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 25,
+            "source_text": "time.sleep(0)",
+            "metadata": {
+              "called_expression": "time.sleep"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 25,
+            "source_text": "time.sleep(0)",
+            "metadata": {
+              "called_expression": "time.sleep"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 34,
+            "source_text": "winner.append(\"first\")",
+            "metadata": {
+              "called_expression": "winner.append"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:13",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 11,
+            "start_column": 15,
+            "end_column": 21,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:14",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 16,
+            "source_text": "time",
+            "metadata": {
+              "name": "time"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:15",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 17,
+            "end_column": 22,
+            "source_text": "sleep",
+            "metadata": {
+              "name": "sleep"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:16",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 18,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:17",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 19,
+            "end_column": 25,
+            "source_text": "append",
+            "metadata": {
+              "name": "append"
+            }
+          },
+          "kind": "edge"
+        }
+      ],
+      "diff_hunk": {
+        "file_path": "test_calculator.py",
+        "old_start_line": 1,
+        "old_line_count": 4,
+        "new_start_line": 1,
+        "new_line_count": 29,
+        "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+        "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+        "old_line_numbers": [],
+        "new_line_numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "file_path": "test_calculator.py",
+      "start_line": 13,
+      "end_line": 13,
+      "source_text": "            winner.append(\"first\")",
+      "attribution_score": 0.929825,
+      "confidence": "HIGH",
+      "reasons": [
+        "Source line was introduced or changed in Commit B.",
+        "Changed PDG node or edge evidence overlaps this source region.",
+        "Overlaps shared_mutable_state nondeterminism signal.",
+        "Overlaps ordering_dependency nondeterminism signal.",
+        "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+      ],
+      "nondeterminism_signals": [
+        {
+          "category": "shared_mutable_state",
+          "score": 0.9,
+          "file_path": "test_calculator.py",
+          "start_line": 13,
+          "end_line": 13,
+          "start_column": 12,
+          "end_column": 34,
+          "source_text": "winner.append(\"first\")",
+          "node_type": "call",
+          "evidence": "Call mutates a potentially shared container.",
+          "introduced": true
+        },
+        {
+          "category": "ordering_dependency",
+          "score": 0.95,
+          "file_path": "test_calculator.py",
+          "start_line": 13,
+          "end_line": 13,
+          "start_column": 12,
+          "end_column": 34,
+          "source_text": "winner.append(\"first\")",
+          "node_type": "call",
+          "evidence": "Concurrent execution and shared mutation indicate order-sensitive state.",
+          "introduced": true
+        }
+      ],
+      "grouped_pdg_evidence": [
+        {
+          "kind": "source_construct",
+          "file_path": "test_calculator.py",
+          "start_line": 13,
+          "end_line": 13,
+          "record_count": 14,
+          "evidence_types": [
+            "added_node",
+            "control",
+            "data"
+          ],
+          "node_types": [
+            "call",
+            "identifier",
+            "if_statement"
+          ]
+        }
+      ],
+      "pdg_evidence": [
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 34,
+            "source_text": "winner.append(\"first\")",
+            "metadata": {
+              "called_expression": "winner.append"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:16",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 18,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:17",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 19,
+            "end_column": 25,
+            "source_text": "append",
+            "metadata": {
+              "name": "append"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:13",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 11,
+            "start_column": 15,
+            "end_column": 21,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:16",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 18,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 34,
+            "source_text": "winner.append(\"first\")",
+            "metadata": {
+              "called_expression": "winner.append"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:17",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 19,
+            "end_column": 25,
+            "source_text": "append",
+            "metadata": {
+              "name": "append"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 34,
+            "source_text": "winner.append(\"first\")",
+            "metadata": {
+              "called_expression": "winner.append"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:3",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 25,
+            "source_text": "time.sleep(0)",
+            "metadata": {
+              "called_expression": "time.sleep"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:call:4",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 34,
+            "source_text": "winner.append(\"first\")",
+            "metadata": {
+              "called_expression": "winner.append"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:13",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 11,
+            "start_column": 15,
+            "end_column": 21,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:14",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 12,
+            "end_column": 16,
+            "source_text": "time",
+            "metadata": {
+              "name": "time"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:15",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 12,
+            "end_line": 12,
+            "start_column": 17,
+            "end_column": 22,
+            "source_text": "sleep",
+            "metadata": {
+              "name": "sleep"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:16",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 12,
+            "end_column": 18,
+            "source_text": "winner",
+            "metadata": {
+              "name": "winner"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "control",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:if_statement:1",
+            "node_type": "if_statement",
+            "file_path": "test_calculator.py",
+            "start_line": 11,
+            "end_line": 13,
+            "start_column": 8,
+            "end_column": 34,
+            "source_text": "if not winner:\n            time.sleep(0)\n            winner.append(\"first\")",
+            "metadata": {}
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate.first_worker:identifier:17",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 13,
+            "end_line": 13,
+            "start_column": 19,
+            "end_column": 25,
+            "source_text": "append",
+            "metadata": {
+              "name": "append"
+            }
+          },
+          "kind": "edge"
+        }
+      ],
+      "diff_hunk": {
+        "file_path": "test_calculator.py",
+        "old_start_line": 1,
+        "old_line_count": 4,
+        "new_start_line": 1,
+        "new_line_count": 29,
+        "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+        "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+        "old_line_numbers": [],
+        "new_line_numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "file_path": "test_calculator.py",
+      "start_line": 21,
+      "end_line": 21,
+      "source_text": "    first = threading.Thread(target=first_worker)",
+      "attribution_score": 0.897436,
+      "confidence": "HIGH",
+      "reasons": [
+        "Source line was introduced or changed in Commit B.",
+        "Changed PDG node or edge evidence overlaps this source region.",
+        "Overlaps concurrency nondeterminism signal.",
+        "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+      ],
+      "nondeterminism_signals": [
+        {
+          "category": "concurrency",
+          "score": 0.95,
+          "file_path": "test_calculator.py",
+          "start_line": 21,
+          "end_line": 21,
+          "start_column": 12,
+          "end_column": 49,
+          "source_text": "threading.Thread(target=first_worker)",
+          "node_type": "call",
+          "evidence": "Source construct creates or coordinates concurrent execution.",
+          "introduced": true
+        }
+      ],
+      "grouped_pdg_evidence": [
+        {
+          "kind": "source_construct",
+          "file_path": "test_calculator.py",
+          "start_line": 21,
+          "end_line": 21,
+          "record_count": 14,
+          "evidence_types": [
+            "added_node",
+            "data"
+          ],
+          "node_types": [
+            "assignment",
+            "call",
+            "identifier"
+          ]
+        }
+      ],
+      "pdg_evidence": [
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:26",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:27",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 21,
+            "source_text": "threading",
+            "metadata": {
+              "name": "threading"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:28",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 22,
+            "end_column": 28,
+            "source_text": "Thread",
+            "metadata": {
+              "name": "Thread"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:29",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 29,
+            "end_column": 35,
+            "source_text": "target",
+            "metadata": {
+              "name": "target"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:30",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 36,
+            "end_column": 48,
+            "source_text": "first_worker",
+            "metadata": {
+              "name": "first_worker"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:36",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:40",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 25,
+            "end_line": 25,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:27",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 21,
+            "source_text": "threading",
+            "metadata": {
+              "name": "threading"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:28",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 22,
+            "end_column": 28,
+            "source_text": "Thread",
+            "metadata": {
+              "name": "Thread"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:29",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 29,
+            "end_column": 35,
+            "source_text": "target",
+            "metadata": {
+              "name": "target"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:30",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 36,
+            "end_column": 48,
+            "source_text": "first_worker",
+            "metadata": {
+              "name": "first_worker"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:8",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 12,
+            "end_column": 49,
+            "source_text": "threading.Thread(target=first_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        }
+      ],
+      "diff_hunk": {
+        "file_path": "test_calculator.py",
+        "old_start_line": 1,
+        "old_line_count": 4,
+        "new_start_line": 1,
+        "new_line_count": 29,
+        "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+        "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+        "old_line_numbers": [],
+        "new_line_numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "file_path": "test_calculator.py",
+      "start_line": 22,
+      "end_line": 22,
+      "source_text": "    second = threading.Thread(target=second_worker)",
+      "attribution_score": 0.897436,
+      "confidence": "HIGH",
+      "reasons": [
+        "Source line was introduced or changed in Commit B.",
+        "Changed PDG node or edge evidence overlaps this source region.",
+        "Overlaps concurrency nondeterminism signal.",
+        "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+      ],
+      "nondeterminism_signals": [
+        {
+          "category": "concurrency",
+          "score": 0.95,
+          "file_path": "test_calculator.py",
+          "start_line": 22,
+          "end_line": 22,
+          "start_column": 13,
+          "end_column": 51,
+          "source_text": "threading.Thread(target=second_worker)",
+          "node_type": "call",
+          "evidence": "Source construct creates or coordinates concurrent execution.",
+          "introduced": true
+        }
+      ],
+      "grouped_pdg_evidence": [
+        {
+          "kind": "source_construct",
+          "file_path": "test_calculator.py",
+          "start_line": 22,
+          "end_line": 22,
+          "record_count": 14,
+          "evidence_types": [
+            "added_node",
+            "data"
+          ],
+          "node_types": [
+            "assignment",
+            "call",
+            "identifier"
+          ]
+        }
+      ],
+      "pdg_evidence": [
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:assignment:4",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 51,
+            "source_text": "second = threading.Thread(target=second_worker)",
+            "metadata": {
+              "assigned_name": "second"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:31",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 10,
+            "source_text": "second",
+            "metadata": {
+              "name": "second"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:32",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 22,
+            "source_text": "threading",
+            "metadata": {
+              "name": "threading"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:33",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 23,
+            "end_column": 29,
+            "source_text": "Thread",
+            "metadata": {
+              "name": "Thread"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:34",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 30,
+            "end_column": 36,
+            "source_text": "target",
+            "metadata": {
+              "name": "target"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:35",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 37,
+            "end_column": 50,
+            "source_text": "second_worker",
+            "metadata": {
+              "name": "second_worker"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:4",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 51,
+            "source_text": "second = threading.Thread(target=second_worker)",
+            "metadata": {
+              "assigned_name": "second"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:38",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 24,
+            "end_line": 24,
+            "start_column": 4,
+            "end_column": 10,
+            "source_text": "second",
+            "metadata": {
+              "name": "second"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:4",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 51,
+            "source_text": "second = threading.Thread(target=second_worker)",
+            "metadata": {
+              "assigned_name": "second"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:42",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 26,
+            "end_line": 26,
+            "start_column": 4,
+            "end_column": 10,
+            "source_text": "second",
+            "metadata": {
+              "name": "second"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:assignment:4",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 4,
+            "end_column": 51,
+            "source_text": "second = threading.Thread(target=second_worker)",
+            "metadata": {
+              "assigned_name": "second"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:32",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 22,
+            "source_text": "threading",
+            "metadata": {
+              "name": "threading"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:33",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 23,
+            "end_column": 29,
+            "source_text": "Thread",
+            "metadata": {
+              "name": "Thread"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:34",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 30,
+            "end_column": 36,
+            "source_text": "target",
+            "metadata": {
+              "name": "target"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:35",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 37,
+            "end_column": 50,
+            "source_text": "second_worker",
+            "metadata": {
+              "name": "second_worker"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:9",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 22,
+            "end_line": 22,
+            "start_column": 13,
+            "end_column": 51,
+            "source_text": "threading.Thread(target=second_worker)",
+            "metadata": {
+              "called_expression": "threading.Thread"
+            }
+          },
+          "kind": "edge"
+        }
+      ],
+      "diff_hunk": {
+        "file_path": "test_calculator.py",
+        "old_start_line": 1,
+        "old_line_count": 4,
+        "new_start_line": 1,
+        "new_line_count": 29,
+        "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+        "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+        "old_line_numbers": [],
+        "new_line_numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "rank": 5,
+      "file_path": "test_calculator.py",
+      "start_line": 23,
+      "end_line": 23,
+      "source_text": "    first.start()",
+      "attribution_score": 0.897436,
+      "confidence": "HIGH",
+      "reasons": [
+        "Source line was introduced or changed in Commit B.",
+        "Changed PDG node or edge evidence overlaps this source region.",
+        "Overlaps concurrency nondeterminism signal.",
+        "Changed PDG evidence is connected or nearby to nondeterministic evidence."
+      ],
+      "nondeterminism_signals": [
+        {
+          "category": "concurrency",
+          "score": 0.95,
+          "file_path": "test_calculator.py",
+          "start_line": 23,
+          "end_line": 23,
+          "start_column": 4,
+          "end_column": 17,
+          "source_text": "first.start()",
+          "node_type": "call",
+          "evidence": "Source construct creates or coordinates concurrent execution.",
+          "introduced": true
+        }
+      ],
+      "grouped_pdg_evidence": [
+        {
+          "kind": "source_construct",
+          "file_path": "test_calculator.py",
+          "start_line": 23,
+          "end_line": 23,
+          "record_count": 7,
+          "evidence_types": [
+            "added_node",
+            "data"
+          ],
+          "node_types": [
+            "assignment",
+            "call",
+            "identifier"
+          ]
+        }
+      ],
+      "pdg_evidence": [
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:call:10",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 17,
+            "source_text": "first.start()",
+            "metadata": {
+              "called_expression": "first.start"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:36",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_node",
+          "node": {
+            "node_id": "test_calculator.py:test_calculate:identifier:37",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 10,
+            "end_column": 15,
+            "source_text": "start",
+            "metadata": {
+              "name": "start"
+            }
+          },
+          "kind": "node"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:2",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 7,
+            "end_line": 7,
+            "start_column": 4,
+            "end_column": 32,
+            "source_text": "start = threading.Barrier(2)",
+            "metadata": {
+              "assigned_name": "start"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:37",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 10,
+            "end_column": 15,
+            "source_text": "start",
+            "metadata": {
+              "name": "start"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:assignment:3",
+            "node_type": "assignment",
+            "file_path": "test_calculator.py",
+            "start_line": 21,
+            "end_line": 21,
+            "start_column": 4,
+            "end_column": 49,
+            "source_text": "first = threading.Thread(target=first_worker)",
+            "metadata": {
+              "assigned_name": "first"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:identifier:36",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:36",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 9,
+            "source_text": "first",
+            "metadata": {
+              "name": "first"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:10",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 17,
+            "source_text": "first.start()",
+            "metadata": {
+              "called_expression": "first.start"
+            }
+          },
+          "kind": "edge"
+        },
+        {
+          "change_type": "added_edge",
+          "edge_type": "data",
+          "source": {
+            "node_id": "test_calculator.py:test_calculate:identifier:37",
+            "node_type": "identifier",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 10,
+            "end_column": 15,
+            "source_text": "start",
+            "metadata": {
+              "name": "start"
+            }
+          },
+          "target": {
+            "node_id": "test_calculator.py:test_calculate:call:10",
+            "node_type": "call",
+            "file_path": "test_calculator.py",
+            "start_line": 23,
+            "end_line": 23,
+            "start_column": 4,
+            "end_column": 17,
+            "source_text": "first.start()",
+            "metadata": {
+              "called_expression": "first.start"
+            }
+          },
+          "kind": "edge"
+        }
+      ],
+      "diff_hunk": {
+        "file_path": "test_calculator.py",
+        "old_start_line": 1,
+        "old_line_count": 4,
+        "new_start_line": 1,
+        "new_line_count": 29,
+        "changed_source_text": " from calculator import calculate\n+import threading\n+import time\n \n def test_calculate():\n+    winner = []\n+    start = threading.Barrier(2)\n+\n+    def first_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"first\")\n+\n+    def second_worker():\n+        start.wait()\n+        if not winner:\n+            time.sleep(0)\n+            winner.append(\"second\")\n+\n+    first = threading.Thread(target=first_worker)\n+    second = threading.Thread(target=second_worker)\n+    first.start()\n+    second.start()\n+    first.join()\n+    second.join()\n+    expected = [\"first\"] if time.monotonic_ns() % 2 else [\"second\"]\n+    assert winner == expected\n     assert calculate(2, 3) == 5",
+        "commit_b": "ebfe5834eb17ec27888115a57d5584fbc94879e9",
+        "old_line_numbers": [],
+        "new_line_numbers": [
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ]
+      }
+    }
+  ]
+}

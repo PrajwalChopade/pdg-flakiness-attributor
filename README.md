@@ -110,3 +110,13 @@ These are robustness examples rather than universal flaky-test coverage or confi
 Stage 8 reports distinguish static suspicion from causal attribution. `STABLE_TO_FLAKY` is reported as `SUPPORTED`; other observed transitions remain `NOT_ESTABLISHED` even when a static candidate has a high score.
 
 PDG evidence is retained in detail for explanation but contributes once per source construct. Distinct nondeterminism categories use bounded diminishing returns for signal strength, preventing repeated low-level records from saturating the score.
+
+## Stage 10: real-world validation
+
+Clone or otherwise prepare a repository manually, choose two historical commits and a pytest target, then run the local validation command:
+
+```text
+python -m src.main validate-real --repo PATH --commit-a COMMIT_A --commit-b COMMIT_B --test tests/test_example.py::test_case --runs 20 --timeout 30 --json
+```
+
+The command never downloads repositories. It records execution statuses, the observed transition, nondeterminism summary, top attributed changes, causal-attribution status, and generated report paths under `validation/results` by default. `STABLE_TO_FLAKY` supports the causal-attribution status; static suspicion alone does not prove a root cause. Use `python scripts/run_validation.py --manifest validation/cases.json` for manifest-driven runs.

@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "case_id": "sample-concurrency",
+      "repository_name": "sample_repo",
+      "local_repository_path": "examples/sample_repo",
+      "commit_a": "6de595a",
+      "commit_b": "ebfe583",
+      "test": "test_calculator.py::test_calculate",
+      "runs": 20,
+      "expected_transition": "inconclusive",
+      "evidence_source": "Controlled local sample; observed transitions should be recorded from execution.",
+      "description": "Existing local concurrency and timing demonstration."
+    }
+  ]
+}
